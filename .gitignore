@@ -1,0 +1,7 @@
+# Review Service
+/review-service/.env
+/review-service/graph/generated.go
+
+# User Service
+/user-service/.env
+/user-service/graph/generated.go

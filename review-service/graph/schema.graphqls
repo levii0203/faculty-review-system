@@ -1,0 +1,81 @@
+# GraphQL schema example
+#
+# https://gqlgen.com/getting-started/
+scalar DateTime
+scalar UUID
+
+type Review {
+  id: UUID!
+  to_faculty: String!
+  from_user: String!
+  message: String!
+  course_id: String!
+  likes: Int
+  comments: [Int!]
+  shared: Int
+  rating: Float!
+  batch: Int
+  created_at: DateTime!
+}
+
+type Report {
+  review_id: UUID!
+  user: String!
+  reason: String!
+}
+
+type Comment {
+  comment_id: UUID!
+  review_id: UUID!
+  from_user: String!
+  likes: Int
+  message: String!
+  comments: [Int!]
+  shared: Int
+  batch: Int
+  created_at: DateTime!
+}
+
+type Like {
+  review_id: UUID!
+  from_user: String!
+}
+
+type Query {
+  getReview(id: UUID!): Review
+  getReviewsByUser(from_user: String!): [Review!]
+  getReviewsForFaculty(to_faculty: String!): [Review!]
+  getReport(review_id: UUID!): Report
+  getComment(comment_id: UUID!): Comment
+}
+
+input ReviewInput {
+  to_faculty: String!
+  from_user: String!
+  message: String!
+  course_id: String!
+  rating: Float!
+  batch: Int
+}
+
+input EditReviewInput {
+  review_id: UUID!
+  message: String!
+}
+
+input LikeReviewInput {
+  review_id: UUID!
+  from_user: String!
+}
+
+input DeleteReviewInput {
+  review_id: UUID!
+}
+
+type Mutation {
+  SaveReview(input:ReviewInput!): Review
+  LikeReview(input:LikeReviewInput!): Review
+  UnlikeReview(input:LikeReviewInput!): Review
+  EditReview(input:EditReviewInput!): Review
+  DeleteReview(input:DeleteReviewInput!): String
+}

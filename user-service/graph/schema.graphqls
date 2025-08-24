@@ -1,0 +1,103 @@
+# GraphQL schema example
+#
+# https://gqlgen.com/getting-started/
+
+scalar DateTime
+
+type User {
+  registration_number: String!
+  username: String
+  password: String!
+  selected_faculties: [ID!]
+  saved_faculties: [ID!]
+  starred_faculties: [ID!]
+  email: String!
+  saved_chats: [ID!]
+  avatar_url: String
+  phone_number: String
+  bio: String
+  batch: Int!
+  sem: Int!
+  taken_subjects: [String!]
+  created_at: DateTime!
+  updated_at: DateTime!
+}
+
+type Login {
+  user:User!
+  token:String!
+}
+
+input UserSignUp {
+  registration_number: String!
+  username: String!
+  email: String!
+  password: String!
+  avatar_url: String
+  batch: Int!
+  sem: Int!
+  phone_number: String
+}
+
+input UserLogin {
+  registration_number: String!
+  password: String!
+}
+
+input AvatarUrlUpdate {
+  registration_number: String!
+  avatar_url: String!
+}
+
+input ChangePassword {
+  registration_number: String!
+  old_password: String!
+  new_password: String!
+}
+
+input SaveFacultyDto {
+  registration_number:String!
+  faculty_id: String!
+}
+
+input RemoveFacultyDto {
+  registration_number: String!
+  faculty_id: String!
+}
+
+input ChangePhoneNumber {
+  registration_number: String!
+  phone_number: String!
+}
+
+input AddSubjectDto {
+  registration_number: String!
+  subject_code: String!
+}
+
+input ChangeBio {
+  registration_number: String!
+  bio: String!
+}
+
+type Query {
+  getUser(registration_number: String!): User
+  getAllUser: [User!]
+  getUserByEmail(email: String!): User
+}
+
+
+type Mutation {
+  SignUp(input:UserSignUp!): User
+  Login(input:UserLogin!): Login
+  SaveFaculty(input:SaveFacultyDto): User
+  RemoveFaculty(input:RemoveFacultyDto): User
+  AddSubject(input:AddSubjectDto): User
+  UpdateBio(input:ChangeBio): User
+  UpdateAvatarUrl(input:AvatarUrlUpdate): User
+  UpdatePassword(input:ChangePassword): User
+  UpdatePhoneNumber(input:ChangePhoneNumber): User
+}
+
+
+

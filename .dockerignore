@@ -1,0 +1,36 @@
+# Git & VCS
+.git
+.gitignore
+.gitattributes
+
+# Local configs
+/review-service/.development.env
+/user-service/.development.env
+*.local
+
+# Docs
+*.md
+README.md
+CODE_OF_CONDUCT.md
+IGNORE.md
+
+# Build cache & dependencies
+*.log
+*.out
+*.exe
+*.test
+**/test/
+*.prof
+
+# OS / editor junk
+.DS_Store
+.vscode
+.idea
+*.swp
+
+# Binaries
+bin/
+dist/
+
+# Coverage
+coverage.*
